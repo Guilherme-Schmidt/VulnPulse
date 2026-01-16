@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+security:
+  jwt:
+    issuer: test
+    access-token-ttl: PT15M
+    refresh-token-ttl: P7D
+    secret: test-secret-key-test-secret-key-test-secret
+mail:
+  enabled: false
