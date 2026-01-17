@@ -3,7 +3,7 @@
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  background: #f5f6fa;
+  background: #f8fafc;
 }
 
 .container {
@@ -12,10 +12,14 @@ body {
   padding: 24px;
 }
 
-.hero {
-  display: grid;
-  gap: 16px;
-  padding: 48px;
-  background: white;
-  border-radius: 16px;
+.mat-mdc-card {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.vuln-dialog .mat-mdc-dialog-container {
+  border-radius: 18px;
 }
