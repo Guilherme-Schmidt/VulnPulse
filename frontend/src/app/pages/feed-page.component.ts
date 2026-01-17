@@ -117,8 +117,14 @@ export class FeedPageComponent implements OnInit {
   }
 
   load() {
-    const { query, severity, isKev } = this.filters.value;
-    this.vulnService.getFeed({ query, severity, isKev, page: this.page, size: this.size })
+    const { query, severity, isKev } = this.filters.getRawValue();
+    this.vulnService.getFeed({
+      query: query ?? '',
+      severity: severity ?? '',
+      isKev: isKev ?? null,
+      page: this.page,
+      size: this.size
+    })
       .subscribe((response) => {
         this.vulnerabilities = response.content;
         this.total = response.totalElements;

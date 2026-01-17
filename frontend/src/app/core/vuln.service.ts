@@ -15,7 +15,7 @@ export interface Vulnerability {
 export class VulnService {
   constructor(private http: HttpClient) {}
 
-  getFeed(params: Record<string, string | number | boolean | null>) {
+  getFeed(params: Record<string, string | number | boolean | null | undefined>) {
     let httpParams = new HttpParams();
     Object.entries(params).forEach(([key, value]) => {
       if (value !== null && value !== undefined && value !== '') {

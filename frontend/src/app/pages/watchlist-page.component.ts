@@ -116,7 +116,14 @@ export class WatchlistPageComponent implements OnInit {
     if (this.form.invalid) {
       return;
     }
-    this.watchlistService.add(this.form.value).subscribe(() => {
+    const payload = {
+      type: this.form.value.type ?? 'CPE_PRODUCT',
+      vendor: this.form.value.vendor ?? '',
+      product: this.form.value.product ?? '',
+      ecosystem: this.form.value.ecosystem ?? '',
+      packageName: this.form.value.packageName ?? ''
+    };
+    this.watchlistService.add(payload).subscribe(() => {
       this.form.patchValue({ vendor: '', product: '', ecosystem: '', packageName: '' });
       this.load();
     });
