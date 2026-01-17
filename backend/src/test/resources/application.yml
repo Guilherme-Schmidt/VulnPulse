@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
-    username: sa
-    password:
+    url: jdbc:h2:mem:vulnpulse;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: postgres
+    password: pgadmin
   jpa:
     hibernate:
       ddl-auto: create-drop

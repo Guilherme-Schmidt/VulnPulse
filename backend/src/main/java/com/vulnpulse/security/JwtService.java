@@ -4,7 +4,6 @@ import com.vulnpulse.config.SecurityProperties;
 import com.vulnpulse.user.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -30,12 +29,13 @@ public class JwtService {
     }
 
     public Claims parseToken(String token) {
-        return Jwts.parserBuilder()
+        // JJWT 0.12.x: parserBuilder() -> parser(), setSigningKey() -> verifyWith()
+        return Jwts.parser()
                 .requireIssuer(properties.issuer())
-                .setSigningKey(key())
+                .verifyWith(key())
                 .build()
-                .parseClaimsJws(token)
-                .getBody();
+                .parseSignedClaims(token)
+                .getPayload();
     }
 
     public boolean isRefreshToken(Claims claims) {
@@ -45,17 +45,18 @@ public class JwtService {
     private String createToken(String subject, Role role, long ttlSeconds, String type) {
         Instant now = Instant.now();
         return Jwts.builder()
-                .setIssuer(properties.issuer())
-                .setSubject(subject)
-                .setIssuedAt(Date.from(now))
-                .setExpiration(Date.from(now.plusSeconds(ttlSeconds)))
+                .issuer(properties.issuer()) // 0.12.x: setIssuer -> issuer
+                .subject(subject)            // 0.12.x: setSubject -> subject
+                .issuedAt(Date.from(now))    // 0.12.x: setIssuedAt -> issuedAt
+                .expiration(Date.from(now.plusSeconds(ttlSeconds))) // setExpiration -> expiration
                 .claim(CLAIM_ROLE, role.name())
                 .claim(CLAIM_TYPE, type)
-                .signWith(key(), SignatureAlgorithm.HS256)
+                .signWith(key()) // 0.12.x: alg é inferido para SecretKey HMAC
                 .compact();
     }
 
     private SecretKey key() {
+        // Para HS256, garanta secret com tamanho suficiente (>= 32 bytes ideal)
         return Keys.hmacShaKeyFor(properties.secret().getBytes(StandardCharsets.UTF_8));
     }
 }
