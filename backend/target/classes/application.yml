@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: vulnpulse
+  datasource:
+    url: ${VULNPULSE_DB_URL:jdbc:postgresql://localhost:5432/vulnpulse}
+    username: ${VULNPULSE_DB_USER:vulnpulse}
+    password: ${VULNPULSE_DB_PASSWORD:vulnpulse}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+security:
+  jwt:
+    issuer: ${VULNPULSE_JWT_ISSUER:vulnpulse}
+    access-token-ttl: ${VULNPULSE_JWT_ACCESS_TTL:PT15M}
+    refresh-token-ttl: ${VULNPULSE_JWT_REFRESH_TTL:P7D}
+    secret: ${VULNPULSE_JWT_SECRET:change-me-change-me-change-me-change-me}
+  cors:
+    allowed-origins: ${VULNPULSE_CORS_ORIGINS:http://localhost:4200}
+
+ingestion:
+  nvd:
+    base-url: ${VULNPULSE_NVD_URL:https://services.nvd.nist.gov/rest/json/cves/2.0}
+    window-hours: ${VULNPULSE_NVD_WINDOW_HOURS:24}
+  kev:
+    url: ${VULNPULSE_KEV_URL:https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json}
+
+mail:
+  host: ${VULNPULSE_MAIL_HOST:localhost}
+  port: ${VULNPULSE_MAIL_PORT:1025}
+  from: ${VULNPULSE_MAIL_FROM:no-reply@vulnpulse.local}
+  enabled: ${VULNPULSE_MAIL_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    com.vulnpulse: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

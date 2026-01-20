@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${VULNPULSE_DB_URL}
+    username: ${VULNPULSE_DB_USER}
+    password: ${VULNPULSE_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+mail:
+  enabled: true

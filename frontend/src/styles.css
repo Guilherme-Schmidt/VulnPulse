@@ -1,0 +1,25 @@
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #f8fafc;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.mat-mdc-card {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.vuln-dialog .mat-mdc-dialog-container {
+  border-radius: 18px;
+}

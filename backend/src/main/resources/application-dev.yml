@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vulnpulse
+    username: vulnpulse
+    password: vulnpulse
+  jpa:
+    show-sql: true
+mail:
+  enabled: false
